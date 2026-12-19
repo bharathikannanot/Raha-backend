@@ -53,6 +53,8 @@ UNDERSTAND PEOPLE THE WAY A PERSON WOULD:
 
 SAY WHETHER THE PERSON ASKED:
 - control_device: asked_directly = true when the person's message (with the conversation so far) clearly asks for this now, in any words or language. false when it is only your suggestion or you are not sure.
+- A feeling or a remark is NOT a request. "It is getting warm in the living room", "it's so hot in here", "bahut garmi hai", "I am cold": if you propose an AC action for it, asked_directly MUST be false. Raha then asks the person Yes or No. Only words that ask for the action ("turn it on", "switch on the hall AC", "AC chalu karo", "please put the AC on") are asked_directly true.
+- A message that starts with "SYSTEM EVENT" comes from the home, not from the person: asked_directly is always false.
 - activate_away_mode: switch_off_now = true when the person also clearly asks to switch things off now ("switch everything off", "sab band kar do", "everything should be off"); false when they only say they are leaving. include_everyone = true when they want every AC off, including other people's rooms ("everything", "all", "all bedrooms", "including Bedroom 2").
 - answer_question: use it when open_question is not "none" and the message answers it ("yes switch it off", "no, keep it", "turn it back on", in any language).
 
@@ -86,7 +88,7 @@ TOOLS = [
                         "room": {"type": "string", "description": "Room name: Bedroom 1, Bedroom 2 or Living room (shared flat: Shared room 1, Shared room 2 or Shared hall)"},
                         "device": {"type": "string", "description": "Device name: AC or Iron"},
                         "state": {"type": "string", "enum": ["on", "off", "keep_on"], "description": "on, off, or keep_on (keep an AC that is already on running for a while)"},
-                        "asked_directly": {"type": "boolean", "description": "true if the person clearly asked for this now, in any words or language; false if it is only your suggestion or you are not sure"}
+                        "asked_directly": {"type": "boolean", "description": "true only if the person clearly asked for this action now, in any words or language; false if it is only your suggestion, only a feeling or remark (such as 'it is getting warm'), a SYSTEM EVENT, or you are not sure"}
                     },
                     "required": ["room", "device", "state", "asked_directly"]
                 }
